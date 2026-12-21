@@ -74,3 +74,28 @@ Set `--top 20` on scan to expand candidates. Use `--output` to choose a distinct
 ## Validation and limitations
 
 Run `python -m unittest -v test_auditor` in the installed environment. Tests use synthetic WAVs only, not your sample archive. The initial Windows setup installed dependencies and ran the functional operations, but four tests failed during temporary-folder cleanup because SQLite connections remained open. Version 1.0.1 explicitly closes them and adds a regression test. Requalification on Windows is pending. Acoustic measurements and label matching are decision support; final timbre, musical suitability, tuning, layer consistency, and licence approval require human review. No real archive analysis has taken place before you run it.
+
+## Two companion Windows tools
+
+These launchers reuse the existing auditor .venv. Download the latest repository ZIP, extract it, and copy the files into your existing auditor directory (retain the .venv folder). No new dependencies are necessary.
+
+### 1. Extract Soleria instruments locally
+
+Double-click **Extract_Soleria.cmd** and select the extracted Soleria African Percussion library directory within source folder 03. It recursively finds .fmsi and .fsmi files and creates a new _extracted_wav directory inside that library. All original containers are untouched. The extractor supports the observed FMSINST1 revision 4 binary structure, verified against the two supplied patches, not every conceivable Fantasia format. Unsupported, truncated or non-finite patches are skipped with reasons. It writes native-rate stereo IEEE float32 WAVs without resampling or gain processing, with bit-for-bit round-trip checks and a fmsi_extraction_manifest.json containing original patch names, embedded sample names, zone metadata, raw key fields, velocity layers, round robins and hashes. It does not recreate patch DSP or infer articulations. Preserve attribution documents and review sample-specific licences.
+
+Then run Run_Auditor.cmd on the complete master folder again. Send the new share_reports and the extraction manifest (not the WAVs) for mapping review. Re-extraction cannot overwrite an existing output; choose a fresh output name using the CLI if necessary. Avoid scanning duplicate extraction revisions together.
+
+### 2. Assemble the final kit from approved selections
+
+Double-click **Build_Kit.cmd**. Select the master archive (for Will: F:\MORPHBREATH\BREATHBEAT), then choose one or more CSVs with explicitly approved rows. The corresponding sibling _audit directory is used automatically, or select it if prompted. The selections must refer to the latest inventory and verified source SHA-256 hashes. Proposed rows with blank approve are not copied. The builder checks MIDI note/composer identity, source integrity, licence decisions, complete velocity coverage and RR ordering; duplicates or stale rows abort before publishing output.
+
+The default is an exact byte-for-byte WAV copy and rename, not a render. It creates the next available sibling directory BREATHBEAT_Kit_R01, R02, etc., with Kit_01 through Kit_08. These are the **eight destination pad groups in the spreadsheet**, not the seven source collection folders. For example Kit_01/036_kick.wav, Kit_02/052_e_kick_808.wav and Kit_05/100_surdo1_open.wav. Multisamples add velocity and RR suffixes so every WAV has a unique mapping. The kit includes kit_manifest.csv, kit_manifest.json, validation.json and pad_map_snapshot.json. Partial builds are permitted and missing assigned pads listed. Nine spares remain unassigned. Existing kits, source samples, and reports are never overwritten.
+
+For optional explicit 44.1 kHz/24-bit preparation and approved trim/gain edits (rather than exact copies), use build_kit.py --prepare. Prepared audio exceeding full scale is rejected rather than silently clipped. The earlier auditor.py export command also remains available; the new builder is the simpler copy-and-rename path. Local Windows launchers:
+
+```bat
+.venv\Scripts\python.exe extract_fmsi.py --source "F:\MORPHBREATH\BREATHBEAT\03\Soleria African Percussion"
+.venv\Scripts\python.exe build_kit.py --archive "F:\MORPHBREATH\BREATHBEAT" --selection "F:\MORPHBREATH\BREATHBEAT_audit\selections.csv"
+```
+
+Repeat --selection for separate approved group CSVs, optionally supply --destination for a new folder, and use --redistributable-only when every source has an independently reviewed redistributable licence determination. As always, local sample assembly is not permission to distribute sample recordings. No audio is sent to GitHub or external services by either tool.

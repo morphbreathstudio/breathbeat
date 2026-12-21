@@ -20,3 +20,9 @@ share_reports/
 *.zip
 selections.csv
 licence_decisions.csv
+*.fmsi
+*.fsmi
+_extracted_wav*/
+.fmsi-extract-*/
+*_Kit_R*/
+.breathbeat-kit-*/
