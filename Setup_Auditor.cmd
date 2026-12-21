@@ -11,11 +11,16 @@ if not exist ".venv\Scripts\python.exe" goto failed
 ".venv\Scripts\python.exe" -m pip install -r requirements.txt
 if errorlevel 1 goto failed
 ".venv\Scripts\python.exe" -m unittest -v test_auditor
-if errorlevel 1 goto failed
+if errorlevel 1 goto testfailed
 echo Setup and synthetic tests completed. Now run Run_Auditor.cmd.
 pause
 exit /b 0
 :failed
 echo Setup failed. Install 64-bit Python 3.11 or 3.12 from python.org and retry.
+pause
+exit /b 1
+
+:testfailed
+echo Dependencies installed, but synthetic tests failed. See the traceback above; report it before scanning.
 pause
 exit /b 1

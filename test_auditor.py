@@ -3,8 +3,10 @@ import hashlib
 import json
 from pathlib import Path
 import shutil
+import sqlite3
 import tempfile
 import unittest
+from unittest.mock import patch
 import wave
 
 import numpy as np
@@ -149,6 +151,25 @@ class AuditorTests(unittest.TestCase):
         row['round_robin']='1';a.csv_out(selection,[row])
         (self.root/row['path']).write_bytes(b'changed')
         with self.assertRaisesRegex(ValueError,'changed'):a.approved_rows(self.root,self.out,selection)
+
+    def test_cache_connection_closed(self):
+        self.wav('kick.wav')
+        connections=[]
+        original=sqlite3.connect
+        def tracked(*args,**kwargs):
+            connection=original(*args,**kwargs)
+            connections.append(connection)
+            return connection
+        with patch.object(a.sqlite3,'connect',side_effect=tracked):
+            self.do_scan()
+            self.do_scan()
+        self.assertEqual(len(connections),2)
+        for connection in connections:
+            with self.assertRaises(sqlite3.ProgrammingError):
+                connection.execute('SELECT 1')
+        # The cache can be moved after both runs without relying on process exit.
+        cache=self.out/'cache.sqlite3'
+        cache.rename(self.out/'cache-released.sqlite3')
 
     def test_output_safety(self):
         self.wav('kick.wav');p=self.root/'forbidden'

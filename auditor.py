@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse
 import csv
 from collections import defaultdict, Counter
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from datetime import datetime, timezone
 import hashlib
 import html
@@ -25,7 +25,7 @@ from scipy import signal, spatial
 from scipy.io import wavfile
 from matching import RULES, norm, any_of, infer
 
-VERSION = '1.0.0'
+VERSION = '1.0.1'
 HERE = Path(__file__).resolve().parent
 AUDIO_EXT = {'.wav','.wave','.flac','.aif','.aiff','.ogg','.mp3','.au','.caf','.m4a','.w64'}
 LICENSE_STATES = {'unknown','review','private_use_only','music_only','redistributable','restricted'}
@@ -412,7 +412,9 @@ def scan(root,out,map_path,top,make_reels=False):
     rules=license_rules(rulefile)
     items=[];errors=[];cached=0
     print(f'Found {len(audio)} audio files. Analysing locally...',flush=True)
-    with sqlite3.connect(out/'cache.sqlite3') as con:
+    # SQLite's connection context manager commits/rolls back but does not close.
+    # Explicit closure is required for Windows to release the database file handle.
+    with closing(sqlite3.connect(out/'cache.sqlite3')) as con, con:
         con.execute('CREATE TABLE IF NOT EXISTS analysis (sha TEXT, version TEXT, metrics TEXT, PRIMARY KEY(sha,version))')
         for i,p in enumerate(audio,1):
             rel=p.relative_to(root).as_posix()

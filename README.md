@@ -1,4 +1,4 @@
-# BreathBeat Sample Auditor 1.0.0
+# BreathBeat Sample Auditor 1.0.1
 
 An offline, non-destructive sample inventory, acoustic quality audit, candidate matching and human approval tool for the MorphBreath / BreathBeat percussion library.
 
@@ -73,4 +73,4 @@ Set `--top 20` on scan to expand candidates. Use `--output` to choose a distinct
 
 ## Validation and limitations
 
-Run `python -m unittest -v test_auditor` in the installed environment. Tests use synthetic WAVs only, not your sample archive. The code was validated in Linux; the included Windows launchers require verification on your studio computer. Acoustic measurements and label matching are decision support; final timbre, musical suitability, tuning, layer consistency, and licence approval require human review. No real archive analysis has taken place before you run it.
+Run `python -m unittest -v test_auditor` in the installed environment. Tests use synthetic WAVs only, not your sample archive. The initial Windows setup installed dependencies and ran the functional operations, but four tests failed during temporary-folder cleanup because SQLite connections remained open. Version 1.0.1 explicitly closes them and adds a regression test. Requalification on Windows is pending. Acoustic measurements and label matching are decision support; final timbre, musical suitability, tuning, layer consistency, and licence approval require human review. No real archive analysis has taken place before you run it.
