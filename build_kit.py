@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Assemble BreathBeat kit folders from approved selection CSVs, entirely offline.
 
-Default: exact byte-for-byte WAV copies, with pad-based filenames. Optional
+Default: exact byte-for-byte WAV copies and format-only conversion of other audio.
+No gain, trimming or resampling in default mode. Optional
 --prepare explicitly renders 44.1 kHz/24-bit WAVs and applies approved edits.
 No source files or reports are altered; output is a new sibling directory.
 """
@@ -17,10 +18,11 @@ import shutil
 import tempfile
 
 import numpy as np
+import soundfile as sf
 
 import auditor as a
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 FIELDS = ["approve", "note", "composer", "path", "sha256", "velocity_min",
           "velocity_max", "round_robin", "trim_start_s", "trim_end_s", "gain_db", "notes"]
 REQUIRED = {"approve", "note", "composer", "path", "sha256"}
@@ -104,8 +106,6 @@ def build(root, reports, selections, destination, prepare=False, redistributable
         raise ValueError("A selection file changed during validation")
     if not prepare:
         for row, src, pad, inv, lic, lo, hi, rr, start, end, gain in chosen:
-            if src.suffix.lower() not in {".wav", ".wave"} or inv["format"].upper() not in {"WAV", "WAVEX", "RF64"}:
-                raise ValueError(f"Non-WAV source: {row['path']}. Convert locally or explicitly use --prepare.")
             if start != 0 or end is not None or gain != 0:
                 raise ValueError(f"Trim/gain requested for {row['path']}. Use --prepare for approved edits; copy mode does not modify audio.")
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -127,6 +127,8 @@ def build(root, reports, selections, destination, prepare=False, redistributable
             output = stage / rel
             if output.exists():
                 raise ValueError(f"Output filename collision: {rel}")
+            exact_copy = not prepare and src.suffix.lower() in {".wav", ".wave"} and inv["format"].upper() in {"WAV", "WAVEX", "RF64"}
+            mode = "prepared_44100_pcm24" if prepare else ("exact_copy" if exact_copy else "format_only")
             if prepare:
                 length = (inv["duration_s"] if end is None else end) - start
                 if length > 120:
@@ -138,12 +140,23 @@ def build(root, reports, selections, destination, prepare=False, redistributable
                 a.write_pcm24(output, audio)
                 sample_rate, channels, subtype = a.SR_OUT, audio.shape[1], "PCM_24"
                 duration = len(audio) / a.SR_OUT
-            else:
+            elif exact_copy:
                 shutil.copyfile(src, output)
                 sample_rate, channels, subtype = inv["sr"], inv["channels"], inv["subtype"]
                 duration = inv["duration_s"]
+            else:
+                info = sf.info(src)
+                audio, rate = sf.read(src, dtype="float64", always_2d=True)
+                if not len(audio) or not np.isfinite(audio).all():
+                    raise ValueError(f"Invalid source audio: {row['path']}")
+                subtype = {"PCM_S8": "PCM_16", "PCM_U8": "PCM_16", "PCM_16": "PCM_16", "PCM_24": "PCM_24", "PCM_32": "PCM_32", "FLOAT": "FLOAT", "DOUBLE": "DOUBLE"}.get(info.subtype, "DOUBLE")
+                sf.write(output, audio, rate, format="WAV", subtype=subtype)
+                check, check_rate = sf.read(output, dtype="float64", always_2d=True)
+                if check_rate != rate or not np.array_equal(audio, check):
+                    raise ValueError(f"Format conversion verification failed: {row['path']}")
+                sample_rate, channels, duration = rate, audio.shape[1], len(audio) / rate
             digest = a.sha256_file(output)
-            if (not prepare and digest != row["sha256"]) or a.sha256_file(src) != row["sha256"]:
+            if (exact_copy and digest != row["sha256"]) or a.sha256_file(src) != row["sha256"]:
                 raise ValueError(f"Source changed or copy verification failed: {row['path']}")
             manifest.append({
                 "kit": pad["Group"], "note": note, "cubase_name": pad["Cubase name"],
@@ -152,7 +165,7 @@ def build(root, reports, selections, destination, prepare=False, redistributable
                 "file": rel.as_posix(), "sha256": digest, "source_path": row["path"], "source_sha256": row["sha256"],
                 "sample_rate": sample_rate, "channels": channels, "subtype": subtype, "duration_s": a.r(duration),
                 "trim_start_s": start, "trim_end_s": end, "gain_db": gain,
-                "mode": "prepared_44100_pcm24" if prepare else "exact_copy",
+                "mode": mode,
                 **lic
             })
             print(f'{rel.as_posix()}  <-  {row["path"]}', flush=True)
@@ -164,7 +177,7 @@ def build(root, reports, selections, destination, prepare=False, redistributable
         a.dump_json(stage / "pad_map_snapshot.json", pad_data)
         a.dump_json(stage / "validation.json", {
             "builder_version": VERSION, "created_utc": datetime.now(timezone.utc).isoformat(),
-            "mode": "prepared_44100_pcm24" if prepare else "exact_copy",
+            "mode": "prepared_44100_pcm24" if prepare else "copy_or_format_only",
             "selection_files": selection_records, "kit_groups": groups,
             "assigned_pads": len(assigned), "sample_files": len(manifest),
             "missing_pads": missing, "complete": not missing, "redistributable_only": redistributable,
