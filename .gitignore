@@ -26,3 +26,7 @@ _extracted_wav*/
 .fmsi-extract-*/
 *_Kit_R*/
 .breathbeat-kit-*/
+audition_progress.json
+audition_selections.csv
+audition_unresolved.csv
+audition_priority.json

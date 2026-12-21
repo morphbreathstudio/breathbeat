@@ -99,3 +99,24 @@ For optional explicit 44.1 kHz/24-bit preparation and approved trim/gain edits (
 ```
 
 Repeat --selection for separate approved group CSVs, optionally supply --destination for a new folder, and use --redistributable-only when every source has an independently reviewed redistributable licence determination. As always, local sample assembly is not permission to distribute sample recordings. No audio is sent to GitHub or external services by either tool.
+
+## Keyboard audition — approve the correct samples before building
+
+Double-click **Audition_Pads.cmd** after completing a scan. If the standard F:\MORPHBREATH\BREATHBEAT archive and its sibling reports exist, the launcher opens them automatically. Otherwise choose the archive folder. It reads the local candidates.json and inventory.json rather than requiring another scan or opening WAVs manually. No new Python packages are needed. On Windows the built-in winsound player uses temporary 44.1 kHz PCM16 previews; the originals are unchanged and no preview WAVs are kept.
+
+Each assigned pad appears in spreadsheet group/note order, and up to five ranked, distinct candidates play automatically one at a time with their number displayed. Candidates without valid audio or with explicitly restricted licences are unavailable. Nine spares and pads without a candidate are omitted from playback. Automatic matching is still metadata-first and not guaranteed to identify instruments; send the current share_reports for a curated priority review before starting if needed.
+
+- **1–5** choose that numbered candidate and immediately advance. One key is enough; no Enter.
+- **R** replay the current group of up to five.
+- **P**, then 1–5, replay one candidate.
+- **F**, then 1–5, hear that candidate's full original-duration recording (preview level matching still applies). Escape during playback stops it. Only successfully played options can be approved.
+- **N** show the next page of candidates, if any.
+- **B** return to the previous playable pad; **K** keep a previously approved choice.
+- **S** defer a pad without approving it.
+- **Q** save and quit (Ctrl+C also exits safely).
+
+Every decision immediately writes audition_progress.json, audition_selections.csv (approved rows only, ready for Build_Kit.cmd), and audition_unresolved.csv in the audit reports directory. Rerun to resume; previously approved pads are skipped, and deferred pads become eligible again once the new pads have been heard. If a source changes or disappears, its approval is reopened. The tool warns before approving the same decoded sample on a different pad. Do not assemble until missing/deferred pads have been reviewed. The builder will still independently verify source hashes and licence status.
+
+Default previews remove detected leading silence and last up to 12 seconds, using approximate active high-pass RMS matching with a safety peak ceiling. Full playback retains the beginning and duration. This is preview-only gain, not final sample mastering.
+
+Optional curated priority: place **audition_priority.json** in the report directory, or use --priority PATH. It is a JSON array (or object with a candidates array) carrying note, composer, rank, path and sha256 per choice. For a specific pad, the curated list replaces the initial automatic shortlist; other pads retain their automatic shortlist. For intentionally curated multisample alternatives, provide members (path, sha256, velocity_min, velocity_max, round_robin) in place of path/sha256; all members must form a valid full-velocity mapping. The normal audition plays one representative per velocity band with a common approximate preview gain, and F plays every member. A number approves the entire explicitly defined bundle. Automatic candidates otherwise approve one WAV per note; velocity layers are never inferred from a choice. Use --note MIDI_NUMBER to revisit an already approved pad, or --status to refresh progress without playing audio. This is a local studio workflow; no audio or selections are uploaded automatically.

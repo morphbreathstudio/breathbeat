@@ -10,7 +10,7 @@ if not exist ".venv\Scripts\python.exe" (
 if not exist ".venv\Scripts\python.exe" goto failed
 ".venv\Scripts\python.exe" -m pip install -r requirements.txt
 if errorlevel 1 goto failed
-".venv\Scripts\python.exe" -m unittest -v test_auditor test_extract_fmsi test_build_kit
+".venv\Scripts\python.exe" -m unittest -v test_auditor test_extract_fmsi test_build_kit test_audition
 if errorlevel 1 goto testfailed
 echo Setup and synthetic tests completed. Now run Run_Auditor.cmd.
 pause
