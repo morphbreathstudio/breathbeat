@@ -28,3 +28,5 @@ Windows 1.0.0 studio evidence (2026-12-21): Python 3.12, NumPy 2.5.5, SciPy 1.18
 ## Keyboard audition 1.0.0
 
 Six synthetic regression tests cover five ranked options, single-candidate replay, next-page alternatives, keyboard number approval, progress/resume/deferred state, prevention of approval after failed playback, exact source hashes, explicit multisample bundles and full audition, PCM16 preview rate/peak safety, curated identity validation, and direct consumption by the existing kit builder. The full suite has 25 passing tests on Linux with a simulated keyboard/audio player. Actual Windows playback through winsound/msvcrt requires a brief studio check. No sample identity or artistic judgement is certified by these tests.
+
+Audition 1.0.1: explicit unresolved-note suppression regression test; all 26 automated tests passed in Linux. A curated real-world priority manifest is validated against the latest audit inventory separately; source identity and performance remain subject to human audition.

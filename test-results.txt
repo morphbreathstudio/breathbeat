@@ -1,86 +1,90 @@
 test_archive_label_regressions (test_auditor.AuditorTests.test_archive_label_regressions) ... Found 12 audio files. Analysing locally...
 12/12 analysed; 0 errors; 11 cache hits
-Finished: 12 analysed, 14 of 119 assigned slots have candidates. Review /tmp/tmpa64wiidm/audit/review.html
+Finished: 12 analysed, 14 of 119 assigned slots have candidates. Review /tmp/tmpsnlo8qwx/audit/review.html
 ok
 test_cache_connection_closed (test_auditor.AuditorTests.test_cache_connection_closed) ... Found 1 audio files. Analysing locally...
 1/1 analysed; 0 errors; 0 cache hits
-Finished: 1 analysed, 3 of 119 assigned slots have candidates. Review /tmp/tmpeuu2ibjt/audit/review.html
+Finished: 1 analysed, 3 of 119 assigned slots have candidates. Review /tmp/tmpgxep63hh/audit/review.html
 Found 1 audio files. Analysing locally...
 1/1 analysed; 0 errors; 1 cache hits
-Finished: 1 analysed, 3 of 119 assigned slots have candidates. Review /tmp/tmpeuu2ibjt/audit/review.html
+Finished: 1 analysed, 3 of 119 assigned slots have candidates. Review /tmp/tmpgxep63hh/audit/review.html
 ok
 test_export_and_licence_gate (test_auditor.AuditorTests.test_export_and_licence_gate) ... Found 14 audio files. Analysing locally...
 14/14 analysed; 1 errors; 1 cache hits
-Finished: 13 analysed, 13 of 119 assigned slots have candidates. Review /tmp/tmpdnyxbybl/audit/review.html
+Finished: 13 analysed, 13 of 119 assigned slots have candidates. Review /tmp/tmppckt1uah/audit/review.html
 ok
 test_map_contract (test_auditor.AuditorTests.test_map_contract) ... ok
-test_matching_and_reels (test_auditor.AuditorTests.test_matching_and_reels) ... Exported 1 approved WAVs to /tmp/tmpdnyxbybl/export. 118 assigned pads still missing.
+test_matching_and_reels (test_auditor.AuditorTests.test_matching_and_reels) ... Exported 1 approved WAVs to /tmp/tmppckt1uah/export. 118 assigned pads still missing.
 Found 14 audio files. Analysing locally...
 14/14 analysed; 1 errors; 1 cache hits
 Created 13 local audition reels; 0 errors.
-Finished: 13 analysed, 13 of 119 assigned slots have candidates. Review /tmp/tmpf5c4yx6y/audit/review.html
+Finished: 13 analysed, 13 of 119 assigned slots have candidates. Review /tmp/tmp7hnzlpwk/audit/review.html
 ok
 test_metrics (test_auditor.AuditorTests.test_metrics) ... ok
 test_output_safety (test_auditor.AuditorTests.test_output_safety) ... ok
 test_scan_cache_provenance_duplicates (test_auditor.AuditorTests.test_scan_cache_provenance_duplicates) ... Found 14 audio files. Analysing locally...
 14/14 analysed; 1 errors; 1 cache hits
-Finished: 13 analysed, 13 of 119 assigned slots have candidates. Review /tmp/tmpuzv_xx05/audit/review.html
+Finished: 13 analysed, 13 of 119 assigned slots have candidates. Review /tmp/tmp81tp7yk9/audit/review.html
 Found 14 audio files. Analysing locally...
 14/14 analysed; 1 errors; 13 cache hits
-Finished: 13 analysed, 13 of 119 assigned slots have candidates. Review /tmp/tmpuzv_xx05/audit/review.html
+Finished: 13 analysed, 13 of 119 assigned slots have candidates. Review /tmp/tmp81tp7yk9/audit/review.html
 ok
 test_selection_rejection (test_auditor.AuditorTests.test_selection_rejection) ... Found 14 audio files. Analysing locally...
 14/14 analysed; 1 errors; 1 cache hits
-Finished: 13 analysed, 13 of 119 assigned slots have candidates. Review /tmp/tmpp7bd2tio/audit/review.html
+Finished: 13 analysed, 13 of 119 assigned slots have candidates. Review /tmp/tmp7o2v5gur/audit/review.html
 ok
 test_layers_round_robins_and_nested_path (test_extract_fmsi.ExtractorTests.test_layers_round_robins_and_nested_path) ... [1/2] same.fmsi: 1 WAVs verified
 [2/2] same.FSMI: 4 WAVs verified
-Done: 5 verified WAVs, 0 skipped. Output: /tmp/tmpk_lo_ari/_extracted_wav
+Done: 5 verified WAVs, 0 skipped. Output: /tmp/tmpcdl5nmje/_extracted_wav
 ok
 test_nonfinite_rolls_back_entire_patch (test_extract_fmsi.ExtractorTests.test_nonfinite_rolls_back_entire_patch) ... [1/1] bad.fmsi: SKIPPED: Non-finite audio in zone 2
-Done: 0 verified WAVs, 1 skipped. Output: /tmp/tmpca73cakc/_extracted_wav
+Done: 0 verified WAVs, 1 skipped. Output: /tmp/tmp3xu_e7gm/_extracted_wav
 ok
 test_output_name_validation (test_extract_fmsi.ExtractorTests.test_output_name_validation) ... ok
 test_planar_roundtrip_and_auditor (test_extract_fmsi.ExtractorTests.test_planar_roundtrip_and_auditor) ... [1/1] source.FMSI: 1 WAVs verified
-Done: 1 verified WAVs, 0 skipped. Output: /tmp/tmpv2ys2v__/_extracted_wav
+Done: 1 verified WAVs, 0 skipped. Output: /tmp/tmp8tio1daw/_extracted_wav
 ok
 test_unknown_revision_truncation_and_trailing (test_extract_fmsi.ExtractorTests.test_unknown_revision_truncation_and_trailing) ... [1/3] broken.fmsi: SKIPPED: Zone 1 exceeds file boundaries
 [2/3] trailing.fmsi: SKIPPED: Layout not confirmed: 8 trailing bytes; expected 4
 [3/3] unknown.fmsi: SKIPPED: Unsupported FMSI signature/revision: b'FMSINST1' / 5
-Done: 0 verified WAVs, 3 skipped. Output: /tmp/tmp3wd4s6ot/_extracted_wav
+Done: 0 verified WAVs, 3 skipped. Output: /tmp/tmpynohhkl5/_extracted_wav
 ok
 test_copy_mode_refuses_edits_and_prepared_explicit (test_build_kit.KitBuilderTests.test_copy_mode_refuses_edits_and_prepared_explicit) ... Found 3 audio files. Analysing locally...
 3/3 analysed; 0 errors; 0 cache hits
-Finished: 3 analysed, 5 of 119 assigned slots have candidates. Review /tmp/tmpq94dodc3/BREATHBEAT_audit/review.html
+Finished: 3 analysed, 5 of 119 assigned slots have candidates. Review /tmp/tmpj1jeymip/BREATHBEAT_audit/review.html
 Kit_01/036_kick.wav  <-  01/Kick.wav
-Built 1 files for 1 pads; 118 assigned pads missing. Output: /tmp/tmpq94dodc3/BREATHBEAT_Kit_R01
+Built 1 files for 1 pads; 118 assigned pads missing. Output: /tmp/tmpj1jeymip/BREATHBEAT_Kit_R01
 ok
 test_copy_multiple_csvs_and_authoritative_grouping (test_build_kit.KitBuilderTests.test_copy_multiple_csvs_and_authoritative_grouping) ... Found 3 audio files. Analysing locally...
 3/3 analysed; 0 errors; 0 cache hits
-Finished: 3 analysed, 5 of 119 assigned slots have candidates. Review /tmp/tmp1jkvbsrj/BREATHBEAT_audit/review.html
+Finished: 3 analysed, 5 of 119 assigned slots have candidates. Review /tmp/tmpsg92n1sf/BREATHBEAT_audit/review.html
 Kit_01/036_kick.wav  <-  01/Kick.wav
 Kit_05/100_surdo1_open.wav  <-  04/Surdo 1 open.wav
-Built 2 files for 2 pads; 117 assigned pads missing. Output: /tmp/tmp1jkvbsrj/BREATHBEAT_Kit_R01
+Built 2 files for 2 pads; 117 assigned pads missing. Output: /tmp/tmpsg92n1sf/BREATHBEAT_Kit_R01
 ok
 test_layer_rr_and_exact_hash (test_build_kit.KitBuilderTests.test_layer_rr_and_exact_hash) ... Found 3 audio files. Analysing locally...
 3/3 analysed; 0 errors; 0 cache hits
-Finished: 3 analysed, 5 of 119 assigned slots have candidates. Review /tmp/tmp6sz92iw7/BREATHBEAT_audit/review.html
+Finished: 3 analysed, 5 of 119 assigned slots have candidates. Review /tmp/tmpkk_i_efq/BREATHBEAT_audit/review.html
 Kit_01/036_kick_v001-063_rr01.wav  <-  01/Kick.wav
 Kit_01/036_kick_v001-063_rr02.wav  <-  02/808 Kick.wav
 Kit_01/036_kick_v064-127_rr01.wav  <-  01/Kick.wav
-Built 3 files for 1 pads; 118 assigned pads missing. Output: /tmp/tmp6sz92iw7/BREATHBEAT_Kit_R01
+Built 3 files for 1 pads; 118 assigned pads missing. Output: /tmp/tmpkk_i_efq/BREATHBEAT_Kit_R01
 ok
 test_licence_and_output_safety (test_build_kit.KitBuilderTests.test_licence_and_output_safety) ... Found 3 audio files. Analysing locally...
 3/3 analysed; 0 errors; 0 cache hits
-Finished: 3 analysed, 5 of 119 assigned slots have candidates. Review /tmp/tmpun_zil77/BREATHBEAT_audit/review.html
+Finished: 3 analysed, 5 of 119 assigned slots have candidates. Review /tmp/tmpfr5dlx51/BREATHBEAT_audit/review.html
 ok
 test_unapproved_stale_or_duplicate_rejected (test_build_kit.KitBuilderTests.test_unapproved_stale_or_duplicate_rejected) ... Found 3 audio files. Analysing locally...
 3/3 analysed; 0 errors; 0 cache hits
-Finished: 3 analysed, 5 of 119 assigned slots have candidates. Review /tmp/tmpwnlo4q3i/BREATHBEAT_audit/review.html
+Finished: 3 analysed, 5 of 119 assigned slots have candidates. Review /tmp/tmpqs_532tc/BREATHBEAT_audit/review.html
+ok
+test_explicit_unresolved_suppresses_automatic (test_audition.AuditionTests.test_explicit_unresolved_suppresses_automatic) ... Found 7 audio files. Analysing locally...
+7/7 analysed; 0 errors; 0 cache hits
+Finished: 7 analysed, 3 of 119 assigned slots have candidates. Review /tmp/tmpol_crecr/master_audit/review.html
 ok
 test_failed_playback_cannot_approve (test_audition.AuditionTests.test_failed_playback_cannot_approve) ... Found 7 audio files. Analysing locally...
 7/7 analysed; 0 errors; 0 cache hits
-Finished: 7 analysed, 3 of 119 assigned slots have candidates. Review /tmp/tmpm2l37o90/master_audit/review.html
+Finished: 7 analysed, 3 of 119 assigned slots have candidates. Review /tmp/tmpmvn2c9xj/master_audit/review.html
 BreathBeat audition: 119 assigned pads; 0 already approved.
 Start at a comfortable monitor level. Preview gain is approximate level matching, not mastering.
 118 pads have no available candidates; listed in audition_unresolved.csv.
@@ -105,7 +109,7 @@ Choose 1–5 | P replay | R all | F full | N more | B back | S defer | Q quit
 ok
 test_five_choices_replay_number_and_persist (test_audition.AuditionTests.test_five_choices_replay_number_and_persist) ... Found 7 audio files. Analysing locally...
 7/7 analysed; 0 errors; 0 cache hits
-Finished: 7 analysed, 3 of 119 assigned slots have candidates. Review /tmp/tmpv20ro3by/master_audit/review.html
+Finished: 7 analysed, 3 of 119 assigned slots have candidates. Review /tmp/tmph5co6x3z/master_audit/review.html
 BreathBeat audition: 119 assigned pads; 0 already approved.
 Start at a comfortable monitor level. Preview gain is approximate level matching, not mastering.
 118 pads have no available candidates; listed in audition_unresolved.csv.
@@ -127,15 +131,15 @@ Saved: Kick 3.wav
 
 End of audition pass.
 Kit_01/036_kick.wav  <-  Kick 3.wav
-Built 1 files for 1 pads; 118 assigned pads missing. Output: /tmp/tmpv20ro3by/kit
+Built 1 files for 1 pads; 118 assigned pads missing. Output: /tmp/tmph5co6x3z/kit
 ok
 test_invalid_priority_identity_rejected (test_audition.AuditionTests.test_invalid_priority_identity_rejected) ... Found 7 audio files. Analysing locally...
 7/7 analysed; 0 errors; 0 cache hits
-Finished: 7 analysed, 3 of 119 assigned slots have candidates. Review /tmp/tmps1gjdjdv/master_audit/review.html
+Finished: 7 analysed, 3 of 119 assigned slots have candidates. Review /tmp/tmpliok1y2j/master_audit/review.html
 ok
 test_more_page_and_resume_deferred (test_audition.AuditionTests.test_more_page_and_resume_deferred) ... Found 7 audio files. Analysing locally...
 7/7 analysed; 0 errors; 0 cache hits
-Finished: 7 analysed, 3 of 119 assigned slots have candidates. Review /tmp/tmpn6tky5eo/master_audit/review.html
+Finished: 7 analysed, 3 of 119 assigned slots have candidates. Review /tmp/tmpa295t4oa/master_audit/review.html
 BreathBeat audition: 119 assigned pads; 0 already approved.
 Start at a comfortable monitor level. Preview gain is approximate level matching, not mastering.
 118 pads have no available candidates; listed in audition_unresolved.csv.
@@ -175,11 +179,11 @@ test_preview_preserves_source_and_prevents_clipping (test_audition.AuditionTests
 End of audition pass.
 Found 7 audio files. Analysing locally...
 7/7 analysed; 0 errors; 0 cache hits
-Finished: 7 analysed, 3 of 119 assigned slots have candidates. Review /tmp/tmpdm4xpoqv/master_audit/review.html
+Finished: 7 analysed, 3 of 119 assigned slots have candidates. Review /tmp/tmpggcw7owv/master_audit/review.html
 ok
 test_priority_bundle_and_locked_hashes (test_audition.AuditionTests.test_priority_bundle_and_locked_hashes) ... Found 7 audio files. Analysing locally...
 7/7 analysed; 0 errors; 0 cache hits
-Finished: 7 analysed, 3 of 119 assigned slots have candidates. Review /tmp/tmp84w29psk/master_audit/review.html
+Finished: 7 analysed, 3 of 119 assigned slots have candidates. Review /tmp/tmpfuwf0urj/master_audit/review.html
 BreathBeat audition: 119 assigned pads; 0 already approved.
 Start at a comfortable monitor level. Preview gain is approximate level matching, not mastering.
 118 pads have no available candidates; listed in audition_unresolved.csv.
@@ -202,7 +206,7 @@ Saved: bundle
 ok
 
 ----------------------------------------------------------------------
-Ran 25 tests in 2.140s
+Ran 26 tests in 1.495s
 
 OK
 

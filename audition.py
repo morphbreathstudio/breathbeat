@@ -21,7 +21,7 @@ import numpy as np
 import auditor as a
 from build_kit import FIELDS
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 PAGE_SIZE = 5
 PREVIEW_SECONDS = 12
 STATE_NAME = "audition_progress.json"
@@ -97,7 +97,11 @@ def load_options(reports, priority, pads, inventory, docs, rules):
     valid_pads = {p["Note"]: p for p in pads}
     base = load_json(reports / "candidates.json")
     curated = load_json(priority) if priority is not None else []
+    omitted = set()
     if isinstance(curated, dict):
+        omitted = {int(n) for n in curated.get("unresolved_notes", [])}
+        if not omitted.issubset(valid_pads):
+            raise ValueError("Curated unresolved list contains unassigned note(s)")
         curated = curated["candidates"]
     by_note = defaultdict(list)
     for row in curated:
@@ -105,7 +109,9 @@ def load_options(reports, priority, pads, inventory, docs, rules):
         if note not in valid_pads or valid_pads[note]["Composer name"] != row["composer"]:
             raise ValueError("Curated candidate has invalid pad identity: " + str(note))
         by_note[note].append(row)
-    overridden = set(by_note)
+    if omitted & set(by_note):
+        raise ValueError("Curated note is both auditionable and explicitly unresolved")
+    overridden = set(by_note) | omitted
     for row in base:
         note = int(row["note"])
         if note not in overridden:

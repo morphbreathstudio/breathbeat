@@ -130,6 +130,14 @@ class AuditionTests(unittest.TestCase):
         self.assertLessEqual(a.analyze(out)["peak_dbfs"], -1.98)
         self.assertEqual(a.sha256_file(p), before)
 
+    def test_explicit_unresolved_suppresses_automatic(self):
+        p = self.reports/"audition_priority.json"
+        a.dump_json(p, {"candidates": [], "unresolved_notes": [36]})
+        s = self.session()
+        self.assertEqual(s.options[36], [])
+        self.assertEqual(s.first_pending(), len(s.pads))
+        self.assertEqual(len(a.csv_in(self.reports/q.UNRESOLVED_NAME)), 119)
+
     def test_invalid_priority_identity_rejected(self):
         p = self.reports/"bad_priority.json"
         a.dump_json(p,[{"note":36,"composer":"snare","rank":1,"path":self.wavs[0].name,"sha256":a.sha256_file(self.wavs[0])}])
