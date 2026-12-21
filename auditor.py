@@ -25,7 +25,9 @@ from scipy import signal, spatial
 from scipy.io import wavfile
 from matching import RULES, norm, any_of, infer
 
-VERSION = '1.0.1'
+VERSION = '1.0.2'
+# Acoustic metrics are unchanged since 1.0.0. Reuse existing content-hash measurements.
+METRICS_VERSION = '1.0.0'
 HERE = Path(__file__).resolve().parent
 AUDIO_EXT = {'.wav','.wave','.flac','.aif','.aiff','.ogg','.mp3','.au','.caf','.m4a','.w64'}
 LICENSE_STATES = {'unknown','review','private_use_only','music_only','redistributable','restricted'}
@@ -419,13 +421,13 @@ def scan(root,out,map_path,top,make_reels=False):
         for i,p in enumerate(audio,1):
             rel=p.relative_to(root).as_posix()
             try:
-                h=sha256_file(p);old=con.execute('SELECT metrics FROM analysis WHERE sha=? AND version=?',(h,VERSION)).fetchone()
+                h=sha256_file(p);old=con.execute('SELECT metrics FROM analysis WHERE sha=? AND version=?',(h,METRICS_VERSION)).fetchone()
                 if old:
                     a=json.loads(old[0]);cached+=1
                 else:
                     a=analyze(p)
                     if sha256_file(p)!=h:raise ValueError('Source changed while analysing; rescan.')
-                    con.execute('INSERT OR REPLACE INTO analysis VALUES (?,?,?)',(h,VERSION,json.dumps(a,allow_nan=False)));con.commit()
+                    con.execute('INSERT OR REPLACE INTO analysis VALUES (?,?,?)',(h,METRICS_VERSION,json.dumps(a,allow_nan=False)));con.commit()
                 a={**a,'path':rel,'stem':p.stem,'parent':PurePosixPath(rel).parent.as_posix(),
                    'size_bytes':p.stat().st_size,'sha256':h,**sample_hints(p.stem),**provenance(rel,docs,rules)}
                 items.append(a)

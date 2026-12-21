@@ -1,4 +1,4 @@
-# BreathBeat Sample Auditor 1.0.1
+# BreathBeat Sample Auditor 1.0.2
 
 An offline, non-destructive sample inventory, acoustic quality audit, candidate matching and human approval tool for the MorphBreath / BreathBeat percussion library.
 
@@ -11,7 +11,7 @@ An offline, non-destructive sample inventory, acoustic quality audit, candidate 
 5. Wait for the completion message. Open the new sibling folder named `<archive name>_audit`, then open `review.html` in your browser. It is a local file, not a website. Use the group and instrument filters to review candidates.
 6. If you want collaborative review, inspect and share **only** the contents of `share_reports` (e.g. ZIP that folder and send it privately). It contains relative filenames and metadata, not audio. Review those filenames, licence evidence and error strings for sensitive information first. Nothing is automatically uploaded or committed.
 
-Re-running the scan against the same archive reuses the content-hash cache. You can add packs over time. Keep the reports folder separate from the originals. A nonempty output folder must already be an audit of that same archive.
+Re-running the scan against the same archive reuses the content-hash cache. You can add packs over time. Keep the reports folder separate from the originals. A nonempty output folder must already be an audit of that same archive. Version 1.0.2 separates the acoustic-cache version from the matching-rule version and can reuse the 1.0.0 metrics.
 
 ## What it measures
 

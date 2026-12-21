@@ -7,6 +7,7 @@ from functools import lru_cache
 def norm(s):
     s = re.sub(r'(?<=[a-z0-9])(?=[A-Z])', ' ', str(s))
     s = unicodedata.normalize('NFKD', s).encode('ascii','ignore').decode().lower()
+    s = s.replace('sourdo','surdo')
     return ' '.join(re.findall(r'[a-z]+|[0-9]+', s))
 
 def has(s, phrase):
@@ -24,7 +25,7 @@ def add(ids, instrument, articulation='', opposing=''):
 
 add('kick','kick|bass drum|bd','acoustic|kick|bass drum','808|909|electronic|synth')
 add('rim','rim click|side stick|sidestick|cross stick|rim','click|side stick|stick','rimshot|electronic|808|909')
-add('snare','snare|sd','center|centre|normal|hit','rimshot|rim shot|electronic|808|909')
+add('snare','snare|sd','center|centre|normal|hit','rimshot|rim shot|electronic|808|909|snare off|flam')
 add('clap','clap|hand clap|handclap','','808|909|electronic')
 add('snare_rim','snare|rimshot|rim shot','rimshot|rim shot|rim','electronic|808|909')
 add('tom_low','tom|floor tom','low|lowest|floor','high|electronic|808|909')
@@ -33,11 +34,11 @@ add('tom_mid','tom|rack tom','low|mid','floor|electronic|808|909')
 add('tom_low_mid','tom|rack tom','low mid|mid','floor|electronic|808|909')
 add('tom_high','tom','high','floor|electronic|808|909')
 add('tom_highest','tom','highest|high|small','floor|electronic|808|909')
-add('hat','hi hat|hihat|hat|hh','closed|close|ch','open|pedal|808|909|electronic')
+add('hat','hi hat|hihat|hat|hh','closed|close|ch','open|pedal|808|909|electronic|bell|flam')
 add('hat_pedal','hi hat|hihat|hat|hh','pedal|foot|chick','open|808|909|electronic')
 add('hat_open','hi hat|hihat|hat|hh','open|oh','closed|pedal|808|909|electronic')
 add('crash','crash|cymbal','crash','ride|reverse|electronic|808|909')
-add('ride','ride|cymbal','ride','crash|electronic|808|909')
+add('ride','ride|cymbal','ride','crash|electronic|808|909|bell|mute')
 add('e_kick_808','kick|bd','808','909|acoustic')
 add('e_kick_909','kick|bd','909','808|acoustic')
 add('e_kick_soft','kick|bd','soft|round|deep|electronic|synth','acoustic')
@@ -59,12 +60,12 @@ for id,art,opp in [('bass','bass|low|center|centre','slap|tone|mute|muted'),('to
 for drum,alias in [('dundunba','dundunba|dununba|doundounba|dundun|dunun|doundoun'),('sangban','sangban|sangba'),('kenkeni','kenkeni|kenken|kensedeni')]:
     add(drum+'_open',alias,'open|tone|hit','muted|mute|pressed|closed|bell')
     add(drum+'_muted',alias,'muted|mute|pressed|closed','open|bell')
-add('bell_high','kenken bell|dunun bell|african bell|bell|gankogui|agogo','high|hi','low|singing bowl')
-add('bell_low','kenken bell|dunun bell|african bell|bell|gankogui|agogo','low|lo','high|singing bowl')
+add('bell_high','kenken bell|dunun bell|african bell|gankogui|agogo','high|hi','low|singing bowl')
+add('bell_low','kenken bell|dunun bell|african bell|gankogui|agogo','low|lo','high|singing bowl')
 add('shekere','shekere|sekere|shekere|axatse|agbe')
 add('kese_kese','kese kese|kesekese|kashaka|caxixi|basket rattle')
-add('talking_low','talking drum|talkingdrum|tama|dundun talking','low|down','high')
-add('talking_high','talking drum|talkingdrum|tama|dundun talking','high|up','low')
+add('talking_low','talking drum|talkingdrum|tama|dundun talking','low|lo|down','high|hi')
+add('talking_high','talking drum|talkingdrum|tama|dundun talking','high|hi|up','low|lo')
 for id,art in [('short','short'),('medium','medium|med'),('long','long')]:
     add('inhale_'+id,'inhale|in breath|inbreath|breathing in|inhalation',art,'exhale|sigh|top up')
     add('exhale_'+id,'exhale|out breath|outbreath|breathing out|exhalation',art,'inhale|sigh|very long' if id=='long' else 'inhale|sigh')
@@ -76,10 +77,10 @@ add('release_sigh','sigh|release breath|release sigh','release|long','inhale')
 add('tingsha','tingsha|tingshas|ting sha|tibetan cymbal|tibetan bells','single|strike|hit','pair|double')
 add('tingsha_pair','tingsha|tingshas|ting sha|tibetan cymbal|tibetan bells','pair|double|two','single')
 add('bowl','singing bowl|tibetan bowl|crystal bowl|meditation bowl|bowl','soft|mallet|strike|hit','loop|scrape')
-add('tick','hold tick|tick|woodblock|wood block','soft|short|tick','loop')
+add('tick','hold tick|tick|woodblock|wood block|wood click','soft|short|tick|pp','loop')
 add('ocean_drum','ocean drum|oceandrum','wash|wave','')
 add('surdo1_open','surdo','surdo 1|surdo 01|1 surdo|primeira|primero|low|marcacao','muted|mute|surdo 2|surdo 3|segunda|terceira|cortador')
-add('surdo1_muted','surdo','muted|mute|closed|pressed','open|surdo 2|surdo 3|segunda|terceira|cortador')
+add('surdo1_muted','surdo|surdochoke','muted|mute|closed|pressed|choke|surdochoke','open|surdo 2|surdo 3|segunda|terceira|cortador')
 add('surdo2_open','surdo','surdo 2|surdo 02|2 surdo|segunda|segundo|mid','muted|mute|surdo 1|surdo 3|primeira|terceira|cortador')
 add('surdo3_open','surdo','surdo 3|surdo 03|3 surdo|terceira|tercero|cortador|high','muted|mute|surdo 1|surdo 2|primeira|segunda')
 add('repinique','repinique|repique','head|open|hit','rim|rimshot|rod')
@@ -130,7 +131,7 @@ add('sub_drop','sub drop|subdrop|bass drop|sub|sub boom','drop|fall','riser')
 add('downlifter','downlifter|down lifter|downer|noise fall|fall','down|fall','riser')
 add('chime','chime|hand chimes|hand chime|bell tree|ping')
 add('gong','gong|tam tam')
-add('wind_chimes','wind chime|wind chimes|mark tree|mark trees|bell tree')
+add('wind_chimes','windchimes|wind chime|wind chimes|mark tree|mark trees|bell tree','stroke|asc|desc|random','hit')
 add('glitch','glitch|digital click|blip','short|click','loop')
 add('sub_kick','heartbeat|heart beat|sub kick|kick','soft|sub|heart|low','808|909|acoustic')
 
@@ -141,6 +142,38 @@ def infer(candidate, pad):
     instrument,art,opp=RULES[key]
     filename=norm(candidate['stem'])
     folder=norm(candidate['parent'])
+    first=str(candidate['path']).split('/')[0] if 'path' in candidate else ''
+    combined=filename+' '+folder
+    # BreathBeat's numbered archive folders encode sourcing context, not the pad group.
+    if pad['Group']==2 and key not in ('shaker','e_snap') and first=='01':
+        return None
+    if pad['Group']==1 and first=='02':
+        return None
+    if key in ('e_kick_808','e_kick_909','e_cowbell') and not any_of(combined,{'e_kick_808':'808','e_kick_909':'909','e_cowbell':'808'}[key]):
+        return None
+    if key=='snare' and any_of(combined,'snare off|flam'):return None
+    if key=='snare_rim' and any_of(combined,'caixa|repinique'):return None
+    if key=='ride' and any_of(filename,'bell|mute'):return None
+    if key=='hat' and any_of(filename,'open|bell|flam|pedal'):return None
+    if key=='hat_pedal' and not any_of(filename,'pedal|foot|chick'):return None
+    if key=='hat_open' and any_of(filename,'close|closed|pedal'):return None
+    if key in ('bell_high','bell_low') and first in ('01','02','04'):return None
+    if key in ('kese_kese',) and any_of(combined,'caxixi'):return None
+    if key=='conga_slap' and not any_of(filename,'slap'):return None
+    if key.startswith(('dundunba_','sangban_','kenkeni_')):
+        muted=any_of(filename,'mute|muted|pressed|closed')
+        if key.endswith('_muted') != muted:return None
+    if key in ('talking_high','talking_low'):
+        if key=='talking_high' and any_of(filename,'lo|low'):return None
+        if key=='talking_low' and any_of(filename,'hi|high'):return None
+        if any_of(filename,'roll|phrase|double|bend|desc'):return None
+    # Keep definite instrument identity while requiring separate source or articulation checks.
+    if key.startswith('surdo'):
+        if 'surdochoke' in filename and key!='surdo1_muted':return None
+        if key=='surdo1_muted' and not any_of(filename,'muted|mute|closed|pressed|choke|surdochoke'):return None
+        if key=='surdo3_open' and not any_of(combined,'surdo 3|surdo 03|terceira|tercero|cortador'):return None
+    if key=='wind_chimes' and any_of(filename,'hit'):return None
+    if key in ('shaker','ganza','bongo_macho','bongo_hembra') and any_of(filename,'roll|muted|mute|phrase'):return None
     # Separate filename and folder evidence; folder labels alone can be ambiguous.
     f=any_of(filename,instrument)
     d=any_of(folder,instrument)
@@ -155,7 +188,7 @@ def infer(candidate, pad):
         combined=filename+' '+folder
         identities=[i for i,terms in [(1,'surdo 1|surdo 01|1 surdo|primeira|primero'),(2,'surdo 2|surdo 02|2 surdo|segunda|segundo'),(3,'surdo 3|surdo 03|3 surdo|terceira|tercero|cortador')] if any_of(combined,terms)]
         if identities and int(key[5]) not in identities:return None
-    score=48 if f else 23
+    score=48 if f else 35
     reasons=['instrument in filename' if f else 'instrument in parent folder only']
     a=bool(art and any_of(filename,art))
     nested=bool(art and any_of(folder,art))
@@ -168,7 +201,7 @@ def infer(candidate, pad):
     # Electronic/acoustic is a classification, not an acoustic fact.
     electronic=any_of(filename+' '+folder,'808|909|electronic|synth|drum machine|digital|electro')
     if pad['Group']==2:
-        if electronic: score+=8; reasons.append('electronic context')
+        if electronic or first=='02': score+=8; reasons.append('electronic context')
         elif key not in ['shaker','e_snap']: score-=8; reasons.append('electronic context unconfirmed')
     if pad['Group']==1 and electronic: score-=20; reasons.append('electronic context')
     dur=candidate['active_duration_s']
@@ -185,7 +218,7 @@ def infer(candidate, pad):
     elif pad['Group'] not in (4,8) and dur>5:
         score-=18; reasons.append('long source, check for loops')
     elif dur>45:
-        score-=28; reasons.append('long source, extract individual events')
+        score-=15; reasons.append('long source, extract individual events')
     if candidate.get('loop_label') and key not in ['ocean_drum','swell','riser_short','riser_long','downlifter','wind_chimes']:
         score-=22; reasons.append('loop/phrase label')
     if candidate['silent']: return None
@@ -197,6 +230,9 @@ def infer(candidate, pad):
         if candidate['low_energy_fraction']>.35: score+=5; reasons.append('low-frequency energy')
     if key in ('tingsha','tingsha_pair','hat','hat_open','e_hat','e_hat_open') and (candidate.get('centroid_hz') or 0)>1500:
         score+=4; reasons.append('bright spectrum')
-    if score<30: return None
+    if score<30 and not (f or (d and not art)): return None
+    score=max(score,30)
     confidence='strong metadata' if f and (a or not art) and not conflict and score>=70 else 'review required'
+    if key=='surdo1_muted' and 'surdochoke' in filename:
+        confidence='review required'; reasons.append('muted surdo; drum identity unconfirmed')
     return round(score,1),confidence,'; '.join(reasons)

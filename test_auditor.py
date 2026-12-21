@@ -171,6 +171,17 @@ class AuditorTests(unittest.TestCase):
         cache=self.out/'cache.sqlite3'
         cache.rename(self.out/'cache-released.sqlite3')
 
+    def test_archive_label_regressions(self):
+        for name in ('04/BRAZILPERC/SOURDO1_HI.AIF.wav','04/BRAZILPERC/SOURDOCHOKE_HI.AIF.wav','04/BRAZILPERC/SOURDO2_HI.AIF.wav','05/WorldPercussion/samples/Claves/01.wav','05/WorldPercussion/samples/Maracas/01_01.wav','07/wood_click_pp_rr1.wav','03/Talking drum/talkingdrum_hi_1.wav','03/Talking drum/talkingdrum_lo_1.wav','01/Kick/Kick 1.wav','01/Hi Hat/Hi Hat Bell 1.wav','01/Snare Off/Snare Off 1.wav','01/Snare On/Snare 1.wav'):
+            self.wav(name)
+        self.do_scan()
+        rows=json.loads((self.out/'candidates.json').read_text(encoding='utf-8'))
+        by={r['composer']:r for r in rows if r['rank']==1}
+        for key,part in [('surdo1_open','SOURDO1'),('surdo1_muted','SOURDOCHOKE'),('surdo2_open','SOURDO2'),('clave','Claves'),('maracas','Maracas'),('tick','wood_click'),('talking_high','hi_1'),('talking_low','lo_1'),('snare','Snare On')]:
+            self.assertIn(part,by[key]['path'])
+        for key in ('surdo3_open','e_kick_808','e_kick_909','bell_high','bell_low'):
+            self.assertNotIn(key,by)
+
     def test_output_safety(self):
         self.wav('kick.wav');p=self.root/'forbidden'
         with self.assertRaises(ValueError):a.scan(self.root,p,a.MAP_DEFAULT,8)
